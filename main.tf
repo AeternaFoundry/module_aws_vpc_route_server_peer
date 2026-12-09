@@ -13,5 +13,13 @@ resource "aws_vpc_route_server_peer" "vpc_route_server_peers" {
       peer_liveness_detection = bgp_options.value.peer_liveness_detection
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 

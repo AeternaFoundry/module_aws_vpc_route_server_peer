@@ -10,6 +10,9 @@ Optional:
     - bgp_options (block):
         - peer_asn (required)
         - peer_liveness_detection (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -21,6 +24,10 @@ EOT
       peer_asn                = number
       peer_liveness_detection = optional(string)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
 }
 
